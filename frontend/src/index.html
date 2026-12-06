@@ -1,71 +1,82 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lorette</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffb02e">
+  <title>Lorette ✷ Joyeux bazar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#FF6B9D',
-            secondary: '#FFD93D',
-            background: '#FFF0F5',
-            warm: '#8B4067',
-            accent: '#FF8E53',
-            purple: '#C77DFF',
-            gold: '#FFD700'
-          },
-          fontFamily: {
-            title: ['Pacifico', 'cursive'],
-            subtitle: ['Comfortaa', 'cursive'],
-            body: ['Nunito', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@700;900&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/main.css">
 </head>
-<body class="bg-background font-body text-warm min-h-screen overflow-hidden">
-  <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50"></div>
-  <div id="floating-hearts" class="fixed inset-0 pointer-events-none z-0"></div>
-  <div id="sparkle-container" class="fixed inset-0 pointer-events-none z-40"></div>
-  <div id="floating-emojis" class="fixed inset-0 pointer-events-none z-30"></div>
-  <div id="floating-photos" class="fixed inset-0 pointer-events-none z-20"></div>
-  <div id="clickable-emojis" class="fixed inset-0 z-10"></div>
-
-  <main id="main-container" class="relative z-15 min-h-screen flex flex-col items-center justify-center p-4 pointer-events-none">
-    <div class="relative mb-4 pointer-events-auto">
-      <h1 id="lorette-title" class="font-title text-[5rem] md:text-[9rem] lg:text-[13rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple to-accent animate-gradient cursor-pointer select-none leading-none animate-float-slow" style="text-shadow: 0 0 80px rgba(255,107,157,0.6);">
-        Lorette
-      </h1>
-    </div>
-    <p class="font-subtitle text-2xl md:text-4xl text-warm/80 mb-2 pointer-events-auto cursor-pointer hover:scale-110 transition-transform animate-wiggle-infinite" id="birthday-text">
-      Joyeux Anniversaire
-    </p>
-    <div class="text-xl md:text-2xl text-warm/60 pointer-events-auto animate-bounce-slow" id="date-text">
-      6 Decembre
-    </div>
-    <div id="counter-box" class="fixed bottom-2 right-2 opacity-5 hover:opacity-100 transition-opacity duration-500 cursor-pointer z-50 pointer-events-auto">
-      <div class="bg-white/30 backdrop-blur-sm rounded-full px-3 py-1 shadow-sm">
-        <span id="click-counter" class="text-xs font-bold text-primary/50">0</span>
-      </div>
+<body>
+  <a class="skip-link" href="#world">Aller au bazar</a>
+  <div class="backdrop" aria-hidden="true"><div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div><div class="confetti"></div></div>
+  <div class="horror" aria-hidden="true">
+    <svg class="blood-edge" viewBox="0 0 1200 220" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="blood-gradient" x1="0" x2="0.8" y1="0" y2="1">
+          <stop stop-color="#390003"/><stop offset=".45" stop-color="#8f0711"/><stop offset=".75" stop-color="#490006"/><stop offset="1" stop-color="#1b0002"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#blood-gradient)" d="M0 0H1200V35L1164 39 1151 32 1137 45 1127 98Q1124 111 1118 98L1114 43 1088 40 1062 50 1039 41 1029 125Q1027 143 1020 125L1015 41 987 37 966 47 943 38 936 64 923 43 897 47 876 37 865 79Q861 93 856 80L852 40 824 35 809 45 794 38 783 171Q781 193 772 174L768 39 735 44 717 35 695 45 683 92Q679 106 673 93L669 44 641 39 618 49 597 38 585 64 572 41 555 43 547 111Q543 126 538 111L533 40 501 35 482 46 461 38 451 148Q447 167 441 148L436 42 411 47 389 35 366 43 353 81Q349 95 344 81L340 43 315 38 290 47 270 36 261 181Q257 204 250 181L246 40 216 45 198 38 179 49 168 107Q165 122 159 108L154 40 126 36 101 47 80 38 70 72 61 39 38 44 18 35 0 42Z"/>
+      <path fill="none" stroke="#dc4a43" stroke-opacity=".35" stroke-width="2" d="M152 43 158 89M245 42 250 163M435 45 441 130M532 44 537 99M767 42 773 159M1015 43 1020 112M1114 45 1118 87"/>
+    </svg>
+    <div class="horror-texture"></div>
+    <div class="horror-fog"></div>
+    <svg class="horror-forest" viewBox="0 0 1200 250" preserveAspectRatio="none" focusable="false"><path d="M0 250V38L13 75 29 24 33 91 56 60 41 110 63 126 36 118 46 250H0ZM1200 250V16L1183 68 1175 30 1164 103 1137 72 1152 123 1122 135 1160 127 1146 250H1200ZM90 250 106 162 89 144 108 151 113 108 121 150 140 133 126 164 138 250ZM1042 250 1055 169 1032 146 1058 158 1067 94 1077 157 1097 142 1082 170 1094 250Z"/></svg>
+    <svg class="web web-one" viewBox="0 0 300 220" focusable="false"><path d="M0 0 300 0M0 0 270 90M0 0 185 190M0 0 75 220M0 0 0 220M58 0Q52 19 70 23Q63 40 83 43Q79 63 97 71M117 0Q108 32 139 42Q127 73 162 82Q150 110 185 127M182 0Q170 47 214 61Q198 99 240 113"/></svg>
+    <svg class="web web-two" viewBox="0 0 300 220" focusable="false"><path d="M0 0 300 0M0 0 270 90M0 0 185 190M0 0 75 220M0 0 0 220M58 0Q52 19 70 23Q63 40 83 43Q79 63 97 71M117 0Q108 32 139 42Q127 73 162 82Q150 110 185 127M182 0Q170 47 214 61Q198 99 240 113"/></svg>
+    <span class="blood-drop drop-one"></span><span class="blood-drop drop-two"></span><span class="blood-drop drop-three"></span>
+    <svg class="spider spider-one" viewBox="0 0 100 130" focusable="false"><path class="thread" d="M50 0v48"/><g class="spider-body"><path d="M43 69 22 58 11 68 M42 75 20 73 7 87 M43 81 23 89 15 105 M57 69 78 58 89 68 M58 75 80 73 93 87 M57 81 77 89 85 105"/><ellipse cx="50" cy="82" rx="14" ry="19"/><circle cx="50" cy="62" r="10"/></g></svg>
+    <svg class="spider spider-two" viewBox="0 0 100 130" focusable="false"><path class="thread" d="M50 0v48"/><g class="spider-body"><path d="M43 69 22 58 11 68 M42 75 20 73 7 87 M43 81 23 89 15 105 M57 69 78 58 89 68 M58 75 80 73 93 87 M57 81 77 89 85 105"/><ellipse cx="50" cy="82" rx="14" ry="19"/><circle cx="50" cy="62" r="10"/></g></svg>
+  </div>
+  <main id="viewport" aria-label="Le joyeux bazar de Lorette">
+    <div id="world" class="world" tabindex="-1">
+      <div class="halo halo-one" aria-hidden="true"></div>
+      <div class="halo halo-two" aria-hidden="true"></div>
+      <div id="decorations" aria-hidden="true"></div>
+      <h1 class="main-name">Lorette<span>✳</span></h1>
+      <p class="sr-only">Joyeux anniversaire, le 6 décembre !</p>
+      <div class="birthday-word word-one" data-night="minuit" aria-hidden="true">joyeux</div>
+      <div class="birthday-word word-two" data-night="mystère" aria-hidden="true">anniversaire !</div>
+      <div class="birthday-word word-three" data-night="06 • 12" aria-hidden="true">6 décembre</div>
+      <div class="birthday-word word-four" data-night="dans l'ombre" aria-hidden="true">LORETTE ♥</div>
+      <button id="portal" class="portal" type="button" aria-label="Entrer dans une autre dimension">
+        <img id="portal-photo" src="./image Lorette/Capture d'écran 2024-01-29 203438.png" alt="">
+        <span aria-hidden="true">✷</span>
+      </button>
+      <button id="wish-trigger" class="secret secret-wish" type="button" aria-label="Ouvrir le formulaire de souhait">✦</button>
+      <button id="dark-trigger" class="secret secret-dark" type="button" aria-label="Changer d'univers" aria-pressed="false">♥</button>
     </div>
   </main>
+  <div id="effects" aria-hidden="true"></div>
+  <div id="zoom-joke" class="zoom-joke" aria-hidden="true" hidden>24 ans ou quoi ?!</div>
+  <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Activer la musique et les effets sonores" aria-pressed="false" title="Activer la musique et les effets sonores">♫</button>
 
-  <div id="photo-modal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
-    <div class="relative max-w-2xl w-full">
-      <img id="modal-photo" src="" alt="" class="w-full rounded-3xl shadow-2xl animate-photo-pop">
-      <button id="close-photo-modal" class="absolute -top-4 -right-4 w-12 h-12 bg-primary text-white rounded-full text-2xl hover:bg-purple transition-colors shadow-lg">x</button>
-    </div>
-  </div>
+  <nav class="controls" aria-label="Explorer le bazar">
+    <button id="move-left" type="button" aria-label="Aller à gauche">←</button>
+    <button id="move-up" type="button" aria-label="Aller en haut">↑</button>
+    <button id="move-down" type="button" aria-label="Aller en bas">↓</button>
+    <button id="move-right" type="button" aria-label="Aller à droite">→</button>
+    <button id="zoom-out" type="button" aria-label="Dézoomer">−</button>
+    <button id="zoom-in" type="button" aria-label="Zoomer">+</button>
+    <button id="motion-toggle" type="button" aria-label="Mettre en pause les animations" aria-pressed="false">Ⅱ</button>
+  </nav>
+  <p id="status" class="sr-only" role="status"></p>
 
+  <dialog id="wish-dialog" aria-labelledby="wish-title">
+    <form id="wish-form">
+      <button class="close" type="button" id="close-wish" aria-label="Fermer">×</button>
+      <h2 id="wish-title">Un petit souhait ✨</h2>
+      <label for="wish">Tu veux quoi la ? Un cadeau ? mdr (vas-y écrit qu'est ce que tu veux je regarderais peut être je sais pas hummm..)</label>
+      <textarea id="wish" name="wish" required maxlength="500" rows="4"></textarea>
+      <button class="save-wish" type="submit">Garder mon souhait ♥</button>
+      <button class="delete-wish" id="delete-wish" type="button">Effacer</button>
+      <p id="wish-status" role="status"></p>
+    </form>
+  </dialog>
   <script type="module" src="./scripts/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #ffd54f; color: #4a1b13; font-family: Nunito, sans-serif; }
+main { width: min(100%, 560px); padding: 28px; background: #fff8df; border: 3px solid #4a1b13; border-radius: 20px; box-shadow: 10px 10px #d75022; }
+h1 { margin-top: 0; font-size: clamp(2rem, 6vw, 3rem); }
+#wish-result { min-height: 70px; padding: 16px; border: 2px dashed #7b301f; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 700; }
+.note { font-size: .9rem; line-height: 1.5; }
+a { display: inline-block; padding: 10px 0; color: #65190f; font-weight: 700; }
+a:focus-visible { outline: 3px solid #65190f; outline-offset: 3px; }
